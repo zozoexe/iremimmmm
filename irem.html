@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İrem için 💖</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: "Poppins", sans-serif;
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+      margin: 0;
+    }
+
+    h1, p {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 1s ease-in-out;
+    }
+
+    h1.show, p.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    button {
+      background: #fff;
+      color: #ff4b5c;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 25px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: transform 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .hearts {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      color: #fff;
+      font-size: 24px;
+      animation: floatUp 4s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {transform: translateY(100vh) scale(1);}
+      100% {transform: translateY(-10vh) scale(1.5);}
+    }
+  </style>
+</head>
+<body>
+  <h1 id="title">Merhaba İrem 💕</h1>
+  <p id="text">Senin için küçük bir sürprizim var...</p>
+  <button id="loveButton">Tıkla 💌</button>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    const title = document.getElementById('title');
+    const text = document.getElementById('text');
+    const button = document.getElementById('loveButton');
+    const hearts = document.getElementById('hearts');
+
+    // İlk yazılar yavaşça görünsün
+    window.onload = () => {
+      setTimeout(() => title.classList.add('show'), 500);
+      setTimeout(() => text.classList.add('show'), 1500);
+    };
+
+    button.addEventListener('click', () => {
+      startLove();
+    });
+
+    function startLove() {
+      button.remove();
+      title.innerHTML = "İrem 💖";
+      text.innerHTML = "Sen benim en güzel <b>bugünüm</b>, en tatlı <b>yarınımsın</b> 🌙";
+
+      setTimeout(() => {
+        text.innerHTML = "Seni çok seviyorum 💋";
+        createHearts();
+      }, 4000);
+    }
+
+    function createHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+        heart.innerHTML = "💖";
+        hearts.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }, 200);
+    }
+  </script>
+</body>
+</html>
